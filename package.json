@@ -1,0 +1,16 @@
+{
+  "name": "web-seminar-ai-crawl",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/start.mjs",
+    "check:server": "node scripts/check-server.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "15.1.1"
+  }
+}
