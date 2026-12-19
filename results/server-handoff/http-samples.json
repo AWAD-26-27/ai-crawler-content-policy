@@ -1,0 +1,100 @@
+{
+  "robots_txt": "User-agent: *\nAllow: /articles/\nDisallow: /articles/symphony-service-specification$\n",
+  "llms_txt": "# Agent Systems Notes\n\n> Website demo seminar E2 về crawl và quyền đọc nội dung.\n\n## Tài liệu\n\n- [Hướng dẫn crawl website seminar E2](/docs/crawl-guide.md)\n",
+  "policy_matrix": {
+    "A": {
+      "reader": 200,
+      "paid-crawler": 200,
+      "unpaid-listed": 200,
+      "unpaid-unlisted": 200
+    },
+    "B": {
+      "reader": 200,
+      "paid-crawler": 403,
+      "unpaid-listed": 403,
+      "unpaid-unlisted": 200
+    },
+    "C": {
+      "reader": 200,
+      "paid-crawler": 200,
+      "unpaid-listed": 402,
+      "unpaid-unlisted": 402
+    },
+    "C-control": {
+      "reader": 200,
+      "paid-crawler": 200,
+      "unpaid-listed": 402,
+      "unpaid-unlisted": 402
+    }
+  },
+  "responses": [
+    {
+      "mode": "A",
+      "request_id": "disallowed-but-received",
+      "status": 200,
+      "article_id": "symphony-service-specification"
+    },
+    {
+      "mode": "B",
+      "request_id": "b-response-sample",
+      "status": 403,
+      "body": {
+        "error": "blocked_user_agent"
+      }
+    },
+    {
+      "mode": "C",
+      "request_id": "quote",
+      "status": 402,
+      "body": {
+        "error": "payment_required",
+        "simulated": true,
+        "article_url": "/articles/ai-agent-observability-and-evaluation",
+        "quote_id": "<redacted>",
+        "amount": 1,
+        "currency": "demo-credit",
+        "expires_at": "2026-12-20T00:05:00.000Z",
+        "payment_url": "/payments/simulate"
+      }
+    },
+    {
+      "mode": "C",
+      "request_id": "simulated-payment",
+      "status": 200,
+      "body": {
+        "simulated": true,
+        "receipt_id": "<redacted>",
+        "article_url": "/articles/ai-agent-observability-and-evaluation",
+        "amount": 1,
+        "currency": "demo-credit",
+        "token_type": "Bearer",
+        "access_token": "<redacted>",
+        "expires_at": "2026-12-20T00:15:00.000Z"
+      }
+    },
+    {
+      "mode": "C",
+      "request_id": "authorized-article",
+      "status": 200,
+      "content_type": "text/markdown; charset=utf-8",
+      "article_id": "ai-agent-observability-and-evaluation",
+      "title": "AI Agent Observability and Evaluation",
+      "body_bytes": 9909
+    },
+    {
+      "mode": "C",
+      "request_id": "browser-payment",
+      "status": 303,
+      "location": "/articles/ai-agent-observability-and-evaluation"
+    },
+    {
+      "mode": "C",
+      "request_id": "browser-article",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "article_id": "ai-agent-observability-and-evaluation",
+      "title": "AI Agent Observability and Evaluation",
+      "body_bytes": 11258
+    }
+  ]
+}
