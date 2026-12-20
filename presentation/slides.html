@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E2 · AI crawler và chính sách truy cập nội dung</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root { --paper:#f3f2eb; --ink:#172820; --muted:#42554b; --line:#cbd2c5; --green:#127554; --dark:#18362b; --mint:#c8f1db; --amber:#f6c776; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:#dce1d8; font:23px/1.39 'Noto Sans', sans-serif; }
+.slide { position:relative; width:1280px; height:720px; overflow:hidden; padding:48px 64px 66px; background:var(--paper); margin:24px auto; }
+.slide.dark { background:var(--dark); color:#f8f6eb; }
+h1,h2,h3,p { margin:0; }
+h1,h2 { font-family:'Noto Serif Display','Noto Serif',serif; font-weight:600; letter-spacing:-.035em; }
+h1 { font-size:77px; line-height:1.03; max-width:985px; }
+h2 { font-size:54px; line-height:1.08; }
+h3 { font-size:25px; line-height:1.2; margin:0 0 10px; }
+a { color:inherit; text-decoration-thickness:1px; text-underline-offset:3px; }
+code,.mono { font-family:'Noto Sans Mono', monospace; }
+.kicker { font:700 15px/1.3 'Noto Sans Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--green); margin-bottom:16px; }
+.dark .kicker { color:var(--mint); }
+.lead { font-size:24px; color:var(--muted); margin-top:15px; max-width:1070px; }
+.dark .lead { color:#d7e6d9; }
+.footer { position:absolute; left:64px; bottom:24px; right:64px; border-top:1px solid var(--line); padding-top:10px; display:flex; justify-content:space-between; color:var(--muted); font:15px/1.1 'Noto Sans Mono',monospace; }
+.dark .footer { border-color:#598173; color:#dbebdf; }
+.cover { padding-top:68px; }
+.cover .lead { max-width:1020px; font-size:25px; margin-top:27px; }
+.keyline { display:grid; grid-template-columns:1fr 1fr 1fr; border-top:1px solid #598173; margin-top:33px; }
+.keyline div { padding:15px 18px 0 0; }
+.keyline div + div { padding-left:24px; border-left:1px solid #598173; }
+.keyline strong { display:block; color:var(--mint); font-size:30px; line-height:1.15; }
+.keyline span { color:#d7e6d9; font-size:18px; }
+.policy { display:grid; grid-template-columns:1fr 1fr; gap:0 35px; margin-top:35px; }
+.policy article { border-top:1px solid var(--line); padding:19px 8px 22px 0; min-height:126px; }
+.policy p,.body { color:var(--muted); font-size:22px; }
+.id { color:var(--green); margin-right:12px; font:700 21px/1.1 'Noto Sans Mono',monospace; }
+.split { display:grid; grid-template-columns:1.12fr .88fr; align-items:start; gap:33px; margin-top:29px; }
+.screenshot { display:block; width:100%; border:1px solid #b3c3b6; border-radius:7px; }
+.caption { font-size:15px; color:var(--muted); margin-top:8px; }
+.steps { border-top:1px solid var(--line); }
+.steps div { display:grid; grid-template-columns:86px 1fr; gap:10px; padding:13px 0; border-bottom:1px solid var(--line); }
+.steps strong { color:var(--green); font:700 28px/1.13 'Noto Sans Mono',monospace; }
+.steps p { font-size:20px; }
+.note { font-size:19px; margin-top:18px; color:var(--muted); }
+code.inline { font-size:.88em; color:#165b45; }
+pre { margin:0; background:#152e24; color:#f2f5e8; border-radius:7px; padding:22px 25px; font:18px/1.57 'Noto Sans Mono',monospace; white-space:pre-wrap; }
+pre b { color:#9ce0bd; font-weight:700; }
+.crawl { grid-template-columns:1.05fr .95fr; }
+.crawl article { padding:15px 0; border-top:1px solid var(--line); }
+.crawl article p { color:var(--muted); font-size:21px; }
+.workload { display:grid; grid-template-columns:repeat(4,1fr); margin:25px 0 25px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.workload div { padding:15px 13px 15px 0; }
+.workload div + div { padding-left:20px; border-left:1px solid var(--line); }
+.workload strong { display:block; color:var(--green); font-size:35px; line-height:1; }
+.workload span { display:block; font-size:18px; margin-top:5px; }
+.method { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.method pre { font-size:16px; padding:17px 21px; }
+.method p { font-size:21px; margin-bottom:12px; }
+.results { display:grid; grid-template-columns:1.1fr .9fr; gap:36px; margin-top:28px; }
+.bar-chart { padding-top:6px; }
+.bar-row { display:grid; grid-template-columns:115px 1fr 80px; align-items:center; gap:10px; margin:14px 0; font-size:19px; }
+.track { height:26px; border:1px solid var(--line); background:#e4e8df; }
+.fill { height:100%; background:var(--green); width:var(--w); }
+.bar-row strong { font-size:24px; text-align:right; font-variant-numeric:tabular-nums; }
+.metrics { width:100%; border-collapse:collapse; font-size:19px; }
+.metrics th, .metrics td { text-align:right; border-bottom:1px solid var(--line); padding:9px 8px; }
+.metrics th:first-child,.metrics td:first-child { text-align:left; padding-left:0; }
+.metrics td { font-variant-numeric:tabular-nums; }
+.callout { margin-top:22px; border-left:4px solid var(--green); padding:5px 15px; font-size:21px; }
+.ranges { margin-top:39px; display:grid; grid-template-columns:166px 1fr 340px; gap:16px; align-items:center; }
+.ranges h3 { font-size:20px; margin:0; }
+.ranges .values { text-align:right; font-size:19px; font-variant-numeric:tabular-nums; }
+.plot { height:61px; position:relative; border-bottom:1px solid var(--line); }
+.zero { position:absolute; left:28.5714%; top:0; bottom:0; border-left:2px dashed #8e7460; }
+.band { position:absolute; left:var(--low); width:calc(var(--high) - var(--low)); height:6px; background:var(--green); top:28px; border-radius:5px; }
+.dot { position:absolute; left:var(--median); top:21px; width:20px; height:20px; transform:translateX(-50%); border:3px solid var(--paper); background:#074330; border-radius:50%; }
+.axis { position:relative; height:26px; color:var(--muted); font:17px 'Noto Sans Mono',monospace; }
+.axis span { position:absolute; transform:translateX(-50%); }
+.closebox { border-top:1px solid #598173; margin-top:32px; padding-top:20px; max-width:1040px; }
+.closebox strong { color:var(--mint); }
+.closebox p { margin-bottom:12px; font-size:23px; }
+.closebox .small { color:#d7e6d9; font-size:18px; max-width:950px; }
+@media print { body { background:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .slide { margin:0; break-after:page; } .slide:last-of-type { break-after:auto; } }
+</style>
+<main>
+<section class="slide cover dark">
+  <p class="kicker">AWAD · Seminar E2</p>
+  <h1>AI crawler và chính sách<br>truy cập nội dung</h1>
+  <p class="lead">Với cùng 1.000 request, HTTP 402 ngăn crawler chưa trả phí nhận toàn văn và giảm tải phản hồi ra sao? Xác minh token ảnh hưởng thế nào đến p95?</p>
+  <div class="keyline"><div><strong>HTTP 402</strong><span>Quyền đọc tại server</span></div><div><strong>4 cấu hình</strong><span>Cùng một workload</span></div><div><strong>5 vòng hợp lệ</strong><span>Median và min–max</span></div></div>
+  <footer class="footer"><span>23120101 · 23120105 · 23120111</span><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy">Repository</a></footer>
+</section>
+<section class="slide">
+  <p class="kicker">Câu hỏi và đối chứng</p><h2>Một endpoint, bốn cấu hình</h2>
+  <p class="lead">Cùng <code class="inline">GET /articles/:id</code>, nội dung, fixture và chỉ dẫn crawl.</p>
+  <div class="policy">
+    <article><h3><span class="id">A</span><code>robots.txt</code> thụ động</h3><p>Client có thể bỏ qua URL. Server phục vụ request đã tới endpoint.</p></article>
+    <article><h3><span class="id">B</span>Lọc User-Agent</h3><p>Server trả <code>403</code> cho tên crawler trong danh sách lọc.</p></article>
+    <article><h3><span class="id">C</span>Gate HTTP 402</h3><p>Server trả toàn văn khi có quyền đọc và báo giá <code>402</code> khi thiếu quyền.</p></article>
+    <article><h3><span class="id">C đối chứng</span>Dùng quyết định tính trước</h3><p>Giữ cùng status và body như C. So p95 để đánh giá bước xác minh.</p></article>
+  </div>
+  <footer class="footer"><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/REPORT.md">REPORT.md · Thiết lập</a><span>Thiết kế phép đo</span></footer>
+</section>
+<section class="slide">
+  <p class="kicker">Demo server</p><h2>Từ báo giá đến quyền đọc</h2>
+  <div class="split">
+    <figure style="margin:0"><img class="screenshot" src="http402.png" alt="Website local trả trang báo giá HTTP 402 và nút xác nhận thanh toán giả lập."><figcaption class="caption">Ảnh ghi từ website local ở cấu hình C.</figcaption></figure>
+    <div><div class="steps">
+      <div><strong>402</strong><p><b>GET bài viết.</b> Server báo giá, giữ toàn văn.</p></div>
+      <div><strong>303</strong><p><b>POST xác nhận.</b> Trình duyệt được cấp quyền giả lập và chuyển về bài.</p></div>
+      <div><strong>200</strong><p><b>GET lại.</b> Server trả toàn văn cho request có quyền.</p></div>
+    </div><p class="note">Ở trace API, bước POST trả <code>200</code> kèm token. Ca từ chối báo giá dừng trước POST.</p></div>
+  </div>
+  <footer class="footer"><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/results/reference/demos/payment-demo.json">Trace thanh toán API</a><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.3">RFC 9110 §15.5.3</a></footer>
+</section>
+<section class="slide">
+  <p class="kicker">Demo crawler</p><h2>Từ chỉ dẫn đến request thật</h2>
+  <p class="lead">Crawler bắt đầu ở trang chủ và đối chiếu quyết định với access log.</p>
+  <div class="split crawl">
+    <pre><b>robots.txt</b>
+User-agent: *
+Allow: /articles/
+Disallow: /articles/symphony-service-specification$
+
+<b>crawler trace</b>
+SKIP  1/1 URL Disallow phát hiện
+GET   /docs/crawl-guide.md  → 200</pre>
+    <div>
+      <article><h3><code>robots.txt</code> · Kiểm tra tuân thủ</h3><p>Crawler ghi lý do skip. Access log xác nhận URL đó vắng mặt.</p></article>
+      <article><h3><code>llms.txt</code> · Khám phá tài liệu</h3><p>Trace ghi nguồn link và kết quả <code>200</code> từ tài liệu công khai.</p></article>
+    </div>
+  </div>
+  <footer class="footer"><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/results/reference/demos/crawler-demo.json">Trace crawler</a><span><a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309</a> · <a href="https://llmstxt.org/">Đề xuất llms.txt</a></span></footer>
+</section>
+<section class="slide">
+  <p class="kicker">Benchmark</p><h2>Tái lập bằng một lệnh</h2>
+  <p class="lead">1.000 request mỗi cấu hình · 5 vòng · 20.000 request tính điểm.</p>
+  <div class="workload"><div><strong>400</strong><span>Người dùng có quyền</span></div><div><strong>100</strong><span>Crawler có quyền</span></div><div><strong>300</strong><span>Chưa trả phí · UA trong danh sách</span></div><div><strong>200</strong><span>Chưa trả phí · UA ngoài danh sách</span></div></div>
+  <div class="method"><pre><b>$ npm run measure</b>
+[round-01] runner=4000 server=4000
+…
+Summarized 5/5 valid rounds</pre><div><p><b>Giữ cố định</b> HTTP/1.1 loopback, concurrency 8, keep-alive, workload có seed.</p><p><b>Đối chiếu</b> Ghép hai log theo request ID, kiểm tra body C/C đối chứng và đếm byte trên socket.</p></div></div>
+  <footer class="footer"><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/README.md">Lệnh tái lập</a><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/results/reference/runs/round-01/meta.json">Metadata vòng 1</a></footer>
+</section>
+<section class="slide">
+  <p class="kicker">Kết quả benchmark</p><h2>Gate chặn đủ 500 request chưa trả phí</h2>
+  <p class="lead">Median mỗi vòng. Các giá trị hiển thị giữ nguyên qua cả 5 vòng.</p>
+  <div class="results">
+    <div><h3>Chặn trong nhóm chưa trả phí</h3><div class="bar-chart">
+      <div class="bar-row"><span>A · robots</span><div class="track"><div class="fill" style="--w:0%"></div></div><strong>0%</strong></div>
+      <div class="bar-row"><span>B · UA</span><div class="track"><div class="fill" style="--w:60%"></div></div><strong>60%</strong></div>
+      <div class="bar-row"><span>C · 402</span><div class="track"><div class="fill" style="--w:100%"></div></div><strong>100%</strong></div>
+    </div></div>
+    <div><h3>HTTP outbound (MB)</h3><table class="metrics"><thead><tr><th>Chế độ</th><th>Toàn tải</th><th>Chưa trả phí</th></tr></thead><tbody><tr><td>A</td><td>16,224</td><td>8,117</td></tr><tr><td>B</td><td>9,843</td><td>3,326</td></tr><tr><td>C</td><td>8,464</td><td>0,356</td></tr></tbody></table></div>
+  </div>
+  <p class="callout"><b>C giảm 7,760 MB so với A và 1,379 MB so với B</b> trên toàn tải. B từ chối 100/100 crawler có quyền. C phục vụ đủ 100/100.</p>
+  <footer class="footer"><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/results/reference/SUMMARY.md">Bảng tổng hợp và raw log</a><span>1 MB = 1.000.000 byte</span></footer>
+</section>
+<section class="slide">
+  <p class="kicker">Độ trễ và tái lập</p><h2>Chênh lệch p95 dao động qua 0</h2>
+  <p class="lead">Lấy p95 trên 500 request có quyền. Tính C trừ C đối chứng trong từng vòng rồi tổng hợp.</p>
+  <div class="ranges">
+    <h3>Lượt tham chiếu</h3><div class="plot" style="--low:14.171%;--median:55.729%;--high:87.643%"><span class="zero"></span><span class="band"></span><span class="dot"></span></div><div class="values"><b>1,901 ms</b> [−1,008 đến 4,135]</div>
+    <h3>Clone sạch</h3><div class="plot" style="--low:18.286%;--median:38.814%;--high:52.343%"><span class="zero"></span><span class="band"></span><span class="dot"></span></div><div class="values"><b>0,717 ms</b> [−0,720 đến 1,664]</div>
+    <span></span><div class="axis"><span style="left:0%">−2</span><span style="left:28.5714%">0</span><span style="left:57.1429%">2</span><span style="left:85.7143%">4 ms</span></div><span></span>
+  </div>
+  <p class="callout">Dấu chấm là median. Đoạn ngang là min–max. Hai lượt tái lập tỷ lệ chặn và outbound tại độ chính xác đã báo cáo.</p>
+  <footer class="footer"><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/results/reference/SUMMARY.md">Lượt tham chiếu</a><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/results/reproduction/SUMMARY.md">Lượt chạy lại</a></footer>
+</section>
+<section class="slide dark">
+  <p class="kicker">Khuyến nghị</p><h2>Khi nào nên dùng gate 402?</h2>
+  <p class="lead">Cân nhắc khi cần thực thi quyền đọc và tải chưa có quyền chiếm phần đáng kể.</p>
+  <div class="closebox">
+    <p><strong>Trong fixture này</strong> · C phục vụ đủ nhóm có quyền và giảm byte gửi cho nhóm chưa trả phí.</p>
+    <p><strong>Với tài liệu công khai</strong> · Cân nhắc phục vụ theo chỉ dẫn crawl và theo dõi tải khi mục tiêu là index rộng.</p>
+    <p class="small">Giới hạn phép đo gồm workload giả lập, kích thước bài cố định, loopback và token cấp sẵn. Chi phí Internet, cấp token và thanh toán nằm ngoài mẫu đo.</p>
+  </div>
+  <footer class="footer"><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/REPORT.md">Báo cáo đầy đủ và nguồn</a><a href="https://github.com/AWAD-26-27/ai-crawler-content-policy/blob/main/results/QA.md">Kiểm chứng độc lập</a></footer>
+</section>
+</main>
+</html>

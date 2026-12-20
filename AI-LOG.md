@@ -8,6 +8,7 @@ Nhật ký này ghi các lần dùng công cụ đã được xác nhận trong 
 | OpenAI Codex | Tìm tài liệu có giấy phép để dùng làm payload cố định, nhập văn bản và ghi credit. | [`content/`](content/) · [Giấy phép và NOTICE](content/licenses/) |
 | OpenAI Codex | Triển khai, kiểm tra website A/B/C và đối chứng, lưu mẫu HTTP và access log. | [Mã server](server/) · [Kiểm tra bàn giao](scripts/check-server.mjs) · [Log](results/server-handoff/) |
 | OpenAI Codex và web search | Đối chiếu RFC 9309, RFC 9110, đề xuất `llms.txt` và tài liệu Cloudflare. Soạn báo cáo bản thảo và chạy kiểm tra server từ clone GitHub. | [Báo cáo](REPORT.md) · [Hồ sơ chạy lại](results/pre-benchmark/server-recheck.md) |
+| OpenAI Codex và Playwright | Dựng slide từ bảng kết quả đã lưu, ghi màn hình luồng thanh toán trên website local và soạn lời thoại cho ba thành viên. | [Slide](slides.pdf) · [Kịch bản](presentation/SCRIPT.md) · [Clip demo](presentation/http402-demo.mp4) |
 
 ## Changed / Rejected
 
