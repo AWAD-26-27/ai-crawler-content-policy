@@ -12,6 +12,6 @@
 | Tái lập | Tỷ lệ chặn và outbound theo chế độ khớp ở ba chữ số thập phân. Median chênh lệch p95 là 1,901 ms ở bộ tham chiếu và 0,717 ms khi chạy lại. |
 | Demo | 1/1 URL `Disallow` được skip và vắng trong access log. Tài liệu qua `llms.txt` trả `200`. Luồng chấp nhận báo giá trả `402 → 200 → 200`, ca từ chối dừng trước POST. |
 
-Khi kiểm tra PR #4 ở commit `6785262`, lượt thử trả `500` cho 500 request chưa trả phí trong C đối chứng, dù runner gắn cờ hợp lệ. Bản sửa chuẩn hóa token vắng và đăng ký fixture warm-up, kiểm tra ghép log, so sánh toàn bộ body và chuyển cách quy đổi MB về 1.000.000 byte. Kết quả (500 lỗi HTTP `500`) của phiên bản đó nằm ngoài hai snapshot hợp lệ.
+Khi kiểm tra PR #4 ở commit `6785262`, lượt thử trả `500` cho 500 request chưa trả phí trong C đối chứng, dù runner gắn cờ hợp lệ. Bản sửa chuẩn hóa token vắng và đăng ký fixture warm-up, kiểm tra ghép log, so sánh toàn bộ body và chuyển cách quy đổi MB về 1.000.000 byte. Lượt thử lỗi này nằm ngoài hai snapshot hợp lệ.
 
 [Bộ tham chiếu](reference/SUMMARY.md) · [Bộ chạy lại](reproduction/SUMMARY.md) · [Kiểm tra server ban đầu](pre-benchmark/server-recheck.md) · [PR của Tường](https://github.com/AWAD-26-27/ai-crawler-content-policy/pull/4)
