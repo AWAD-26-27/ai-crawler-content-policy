@@ -1,4 +1,8 @@
 node_modules/
 /seminar-e2-server.bundle
 *.pdf
-/results
+/results/latest/
+/results/demos/
+/results/runs/
+/results/summary.json
+/results/SUMMARY.md
