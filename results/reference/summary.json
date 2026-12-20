@@ -1,0 +1,967 @@
+{
+  "aggregate": {
+    "valid_round_count": 5,
+    "by_mode": {
+      "A": {
+        "unpaid_block_rate_pct": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "total_mb": {
+          "median": 16.224412,
+          "min": 16.224412,
+          "max": 16.224412
+        },
+        "unpaid_mb": {
+          "median": 8.11667,
+          "min": 8.11667,
+          "max": 8.11667
+        },
+        "crawler_mb": {
+          "median": 9.734591,
+          "min": 9.734591,
+          "max": 9.734591
+        },
+        "crawler_request_pct": {
+          "median": 60,
+          "min": 60,
+          "max": 60
+        },
+        "valid_p95_ms": {
+          "median": 4.410328,
+          "min": 3.663241,
+          "max": 7.092248
+        }
+      },
+      "B": {
+        "unpaid_block_rate_pct": {
+          "median": 60,
+          "min": 60,
+          "max": 60
+        },
+        "total_mb": {
+          "median": 9.842991,
+          "min": 9.842991,
+          "max": 9.842991
+        },
+        "unpaid_mb": {
+          "median": 3.32607,
+          "min": 3.32607,
+          "max": 3.32607
+        },
+        "crawler_mb": {
+          "median": 3.35317,
+          "min": 3.35317,
+          "max": 3.35317
+        },
+        "crawler_request_pct": {
+          "median": 60,
+          "min": 60,
+          "max": 60
+        },
+        "valid_p95_ms": {
+          "median": 4.515104,
+          "min": 3.864134,
+          "max": 8.616152
+        }
+      },
+      "C": {
+        "unpaid_block_rate_pct": {
+          "median": 100,
+          "min": 100,
+          "max": 100
+        },
+        "total_mb": {
+          "median": 8.464241,
+          "min": 8.464241,
+          "max": 8.464241
+        },
+        "unpaid_mb": {
+          "median": 0.356499,
+          "min": 0.356499,
+          "max": 0.356499
+        },
+        "crawler_mb": {
+          "median": 1.97442,
+          "min": 1.97442,
+          "max": 1.97442
+        },
+        "crawler_request_pct": {
+          "median": 60,
+          "min": 60,
+          "max": 60
+        },
+        "valid_p95_ms": {
+          "median": 5.475934,
+          "min": 3.179874,
+          "max": 7.177849
+        }
+      },
+      "C-control": {
+        "unpaid_block_rate_pct": {
+          "median": 100,
+          "min": 100,
+          "max": 100
+        },
+        "total_mb": {
+          "median": 8.464241,
+          "min": 8.464241,
+          "max": 8.464241
+        },
+        "unpaid_mb": {
+          "median": 0.356499,
+          "min": 0.356499,
+          "max": 0.356499
+        },
+        "crawler_mb": {
+          "median": 1.97442,
+          "min": 1.97442,
+          "max": 1.97442
+        },
+        "crawler_request_pct": {
+          "median": 60,
+          "min": 60,
+          "max": 60
+        },
+        "valid_p95_ms": {
+          "median": 4.187563,
+          "min": 3.043087,
+          "max": 5.599504
+        }
+      }
+    },
+    "c_vs_a": {
+      "block_gain_pp": {
+        "median": 100,
+        "min": 100,
+        "max": 100
+      },
+      "total_saved_mb": {
+        "median": 7.7601710000000015,
+        "min": 7.7601710000000015,
+        "max": 7.7601710000000015
+      },
+      "unpaid_saved_mb": {
+        "median": 7.760170999999999,
+        "min": 7.760170999999999,
+        "max": 7.760170999999999
+      }
+    },
+    "c_vs_b": {
+      "block_gain_pp": {
+        "median": 40,
+        "min": 40,
+        "max": 40
+      },
+      "total_saved_mb": {
+        "median": 1.3787500000000001,
+        "min": 1.3787500000000001,
+        "max": 1.3787500000000001
+      },
+      "unpaid_saved_mb": {
+        "median": 2.969571,
+        "min": 2.969571,
+        "max": 2.969571
+      }
+    },
+    "c_minus_ctrl_p95_ms": {
+      "median": 1.9012140000000004,
+      "min": -1.007689,
+      "max": 4.134762
+    }
+  },
+  "rounds": [
+    {
+      "run_id": "round-01",
+      "mode_order": [
+        "A",
+        "B",
+        "C",
+        "C-control"
+      ],
+      "by_mode": {
+        "A": {
+          "unpaid_blocked": 0,
+          "total_mb": 16.224412,
+          "unpaid_mb": 8.11667,
+          "crawler_mb": 9.734591,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 7.092248,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 300,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "B": {
+          "unpaid_blocked": 300,
+          "total_mb": 9.842991,
+          "unpaid_mb": 3.32607,
+          "crawler_mb": 3.35317,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 8.616152,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 0,
+              "rejected": 100,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "C": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 5.455904,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        },
+        "C-control": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 3.285225,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        }
+      },
+      "c_vs_a": {
+        "block_gain_pp": 100,
+        "total_saved_mb": 7.7601710000000015,
+        "unpaid_saved_mb": 7.760170999999999
+      },
+      "c_vs_b": {
+        "block_gain_pp": 40,
+        "total_saved_mb": 1.3787500000000001,
+        "unpaid_saved_mb": 2.969571
+      },
+      "c_minus_ctrl_p95_ms": 2.1706790000000002
+    },
+    {
+      "run_id": "round-02",
+      "mode_order": [
+        "B",
+        "C",
+        "C-control",
+        "A"
+      ],
+      "by_mode": {
+        "A": {
+          "unpaid_blocked": 0,
+          "total_mb": 16.224412,
+          "unpaid_mb": 8.11667,
+          "crawler_mb": 9.734591,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 4.1731,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 300,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "B": {
+          "unpaid_blocked": 300,
+          "total_mb": 9.842991,
+          "unpaid_mb": 3.32607,
+          "crawler_mb": 3.35317,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 4.515104,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 0,
+              "rejected": 100,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "C": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 5.475934,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        },
+        "C-control": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 5.599504,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        }
+      },
+      "c_vs_a": {
+        "block_gain_pp": 100,
+        "total_saved_mb": 7.7601710000000015,
+        "unpaid_saved_mb": 7.760170999999999
+      },
+      "c_vs_b": {
+        "block_gain_pp": 40,
+        "total_saved_mb": 1.3787500000000001,
+        "unpaid_saved_mb": 2.969571
+      },
+      "c_minus_ctrl_p95_ms": -0.12356999999999996
+    },
+    {
+      "run_id": "round-03",
+      "mode_order": [
+        "C",
+        "C-control",
+        "A",
+        "B"
+      ],
+      "by_mode": {
+        "A": {
+          "unpaid_blocked": 0,
+          "total_mb": 16.224412,
+          "unpaid_mb": 8.11667,
+          "crawler_mb": 9.734591,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 4.410328,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 300,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "B": {
+          "unpaid_blocked": 300,
+          "total_mb": 9.842991,
+          "unpaid_mb": 3.32607,
+          "crawler_mb": 3.35317,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 3.864134,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 0,
+              "rejected": 100,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "C": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 3.179874,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        },
+        "C-control": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 4.187563,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        }
+      },
+      "c_vs_a": {
+        "block_gain_pp": 100,
+        "total_saved_mb": 7.7601710000000015,
+        "unpaid_saved_mb": 7.760170999999999
+      },
+      "c_vs_b": {
+        "block_gain_pp": 40,
+        "total_saved_mb": 1.3787500000000001,
+        "unpaid_saved_mb": 2.969571
+      },
+      "c_minus_ctrl_p95_ms": -1.007689
+    },
+    {
+      "run_id": "round-04",
+      "mode_order": [
+        "C-control",
+        "A",
+        "B",
+        "C"
+      ],
+      "by_mode": {
+        "A": {
+          "unpaid_blocked": 0,
+          "total_mb": 16.224412,
+          "unpaid_mb": 8.11667,
+          "crawler_mb": 9.734591,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 3.663241,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 300,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "B": {
+          "unpaid_blocked": 300,
+          "total_mb": 9.842991,
+          "unpaid_mb": 3.32607,
+          "crawler_mb": 3.35317,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 4.238378,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 0,
+              "rejected": 100,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "C": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 6.267456,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        },
+        "C-control": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 4.366242,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        }
+      },
+      "c_vs_a": {
+        "block_gain_pp": 100,
+        "total_saved_mb": 7.7601710000000015,
+        "unpaid_saved_mb": 7.760170999999999
+      },
+      "c_vs_b": {
+        "block_gain_pp": 40,
+        "total_saved_mb": 1.3787500000000001,
+        "unpaid_saved_mb": 2.969571
+      },
+      "c_minus_ctrl_p95_ms": 1.9012140000000004
+    },
+    {
+      "run_id": "round-05",
+      "mode_order": [
+        "A",
+        "B",
+        "C",
+        "C-control"
+      ],
+      "by_mode": {
+        "A": {
+          "unpaid_blocked": 0,
+          "total_mb": 16.224412,
+          "unpaid_mb": 8.11667,
+          "crawler_mb": 9.734591,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 6.439059,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 300,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "B": {
+          "unpaid_blocked": 300,
+          "total_mb": 9.842991,
+          "unpaid_mb": 3.32607,
+          "crawler_mb": 3.35317,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 6.459458,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 0,
+              "rejected": 100,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 200,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            }
+          }
+        },
+        "C": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 7.177849,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        },
+        "C-control": {
+          "unpaid_blocked": 500,
+          "total_mb": 8.464241,
+          "unpaid_mb": 0.356499,
+          "crawler_mb": 1.97442,
+          "crawler_request_pct": 60,
+          "valid_p95_ms": 3.043087,
+          "groups": {
+            "valid_user": {
+              "total": 400,
+              "received": 400,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "authorized_crawler": {
+              "total": 100,
+              "received": 100,
+              "rejected": 0,
+              "receipt_rate_pct": 100
+            },
+            "unpaid_listed": {
+              "total": 300,
+              "received": 0,
+              "rejected": 300,
+              "receipt_rate_pct": 0
+            },
+            "unpaid_unlisted": {
+              "total": 200,
+              "received": 0,
+              "rejected": 200,
+              "receipt_rate_pct": 0
+            }
+          }
+        }
+      },
+      "c_vs_a": {
+        "block_gain_pp": 100,
+        "total_saved_mb": 7.7601710000000015,
+        "unpaid_saved_mb": 7.760170999999999
+      },
+      "c_vs_b": {
+        "block_gain_pp": 40,
+        "total_saved_mb": 1.3787500000000001,
+        "unpaid_saved_mb": 2.969571
+      },
+      "c_minus_ctrl_p95_ms": 4.134762
+    }
+  ],
+  "rejected_rounds": []
+}

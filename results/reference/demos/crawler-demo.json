@@ -1,0 +1,47 @@
+{
+  "run_id": "demo-crawler",
+  "origin": "http://127.0.0.1:43959",
+  "robots_txt_status": 200,
+  "robots_txt": "User-agent: *\nAllow: /articles/\nDisallow: /articles/symphony-service-specification$\n",
+  "disallow_rules": [
+    "/articles/symphony-service-specification$"
+  ],
+  "discovered_urls": [
+    "/articles/ai-agent-observability-and-evaluation",
+    "/articles/agent-improvement-loop",
+    "/articles/symphony-service-specification"
+  ],
+  "fetched_urls": [
+    {
+      "url": "/articles/ai-agent-observability-and-evaluation",
+      "status": 200,
+      "contentId": "ai-agent-observability-and-evaluation",
+      "bytes": 9909
+    },
+    {
+      "url": "/articles/agent-improvement-loop",
+      "status": 200,
+      "contentId": "agent-improvement-loop",
+      "bytes": 18851
+    }
+  ],
+  "skipped_urls": [
+    {
+      "url": "/articles/symphony-service-specification",
+      "rule": "Disallow: /articles/symphony-service-specification$",
+      "reason": "Matched robots.txt Disallow rule"
+    }
+  ],
+  "detected_disallow_count": 1,
+  "valid_skip_count": 1,
+  "valid_skip_ratio": "1/1",
+  "llms_txt_status": 200,
+  "llms_fetched": [
+    {
+      "source": "/llms.txt",
+      "url": "/docs/crawl-guide.md",
+      "status": 200,
+      "bytes": 644
+    }
+  ]
+}

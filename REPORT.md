@@ -2,47 +2,45 @@
 
 # E2 · AI crawlers và chính sách truy cập nội dung
 
-**Nhóm** `23120101–23120105–23120111` · **Trạng thái** Bản thảo chờ benchmark từ [issue #1](https://github.com/AWAD-26-27/ai-crawler-content-policy/issues/1).
+**Nhóm** `23120101–23120105–23120111`
 
 ## Câu hỏi
 
-Với cùng workload 1.000 HTTP request tới một website local, gate HTTP 402 ngăn thêm bao nhiêu request crawler chưa trả phí nhận toàn văn và giảm bao nhiêu MB phản hồi so với `robots.txt` thụ động và lọc User-Agent? Bước xác minh token ảnh hưởng thế nào đến p95 của request có quyền đọc?
+Với cùng 1.000 HTTP request tới một website local, gate HTTP 402 ngăn thêm bao nhiêu request crawler chưa trả phí nhận toàn văn và giảm bao nhiêu MB phản hồi so với `robots.txt` thụ động và lọc User-Agent? Bước xác minh token ảnh hưởng thế nào đến p95 của request có quyền đọc?
 
 ## Thiết lập
 
 | Cấu hình | Quyết định tại `GET /articles/:id` |
 | --- | --- |
-| A · `robots.txt` thụ động | Phục vụ các request đã đến endpoint. Crawler có thể tự skip theo tệp chỉ dẫn trước khi gửi. |
-| B · Lọc User-Agent | Trả `403` cho tên crawler thuộc danh sách lọc. |
-| C · Gate HTTP 402 | Token hợp lệ nhận toàn văn. Request thiếu quyền nhận `402` kèm báo giá giả lập. |
-| C đối chứng | Dùng quyết định verifier tính sẵn cho cùng request để so sánh p95. Giữ nguyên status và nội dung phản hồi. |
+| A · `robots.txt` thụ động | Phục vụ request đã tới endpoint. |
+| B · Lọc User-Agent | Trả `403` khi tên crawler thuộc danh sách lọc. |
+| C · Gate HTTP 402 | Token hợp lệ nhận toàn văn. Request thiếu quyền nhận `402`. |
+| C đối chứng | Dùng kết quả verifier tính trước. Giữ cùng status và nội dung phản hồi với C. |
 
-Workload dự kiến mỗi cấu hình gồm **400 request người dùng có quyền**, **100 request crawler có quyền** và **500 request crawler chưa trả phí**. Trong 500 request chưa trả phí có 300 User-Agent thuộc danh sách lọc và 200 ngoài danh sách. Cả 100 request crawler có quyền dùng tên trong danh sách lọc. Nhãn và tỷ lệ tải do fixture quy định.
+Mỗi cấu hình nhận **400 request người dùng có quyền**, **100 crawler có quyền** và **500 crawler chưa trả phí**. Trong nhóm chưa trả phí, 300 dùng User-Agent trong danh sách và 200 ngoài danh sách. Cả 100 crawler có quyền dùng tên trong danh sách. **60%** traffic là crawler theo fixture giả lập.
 
-Mỗi vòng phát cùng fixture qua bốn cấu hình trên HTTP/1.1 loopback. Giữ cố định nội dung, URL, lịch gửi, cấu hình kết nối và chỉ dẫn crawl trong từng vòng. Warm-up nằm ngoài mẫu đo. Thứ tự cấu hình thay đổi giữa các vòng. **Điền từ metadata khi nhận runner** gồm commit, Node/OS/máy, seed, số vòng hợp lệ, warm-up, concurrency, keep-alive, lịch gửi, cache, nén và retry.
+Chạy **5 vòng**, mỗi vòng phát cùng 1.000 request qua bốn cấu hình cùng nội dung và chỉ dẫn. Node `v26.12.0`, Linux `7.2.15-1-omarchy`, Intel i5-7200U, commit runner `662076b`. TCP loopback qua HTTP/1.1, concurrency 8, keep-alive, tắt cache, nén và retry. Mỗi cấu hình có 40 request warm-up ngoài mẫu. Dùng hàng đợi theo seed `20261220` đến `20261224`, phát liên tục và luân phiên thứ tự chế độ. [Metadata](results/reference/runs/round-01/meta.json) · [Tái lập](README.md#tái-lập-benchmark-từ-clone-sạch)
 
-Demo ghi riêng việc crawler skip URL đã phát hiện theo `robots.txt`, lần theo link công khai trong `llms.txt` và nhận nội dung sau luồng `402 → xác nhận giả lập → 200`. RFC 9309 quy định chỉ dẫn crawl mà client đọc. RFC 9110 dành mã `402` cho sử dụng tương lai. Cloudflare là ví dụ triển khai `402` với cơ chế báo giá riêng. Benchmark cấp token sẵn và đo tại endpoint bài viết. [RFC 9309 §1](https://www.rfc-editor.org/rfc/rfc9309.html#section-1) · [Đề xuất `llms.txt`](https://llmstxt.org/#format) · [RFC 9110 §15.5.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.3) · [Cloudflare Pay Per Crawl](https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/use-pay-per-crawl-as-ai-owner/crawl-pages/)
+Crawler demo phát hiện và skip **1/1** URL bị `Disallow`, rồi tìm được tài liệu công khai qua `llms.txt`. Demo thanh toán hoàn tất `402 → xác nhận giả lập → 200` và dừng trước POST khi từ chối giá. `robots.txt` là chỉ dẫn client theo RFC 9309. `llms.txt` là đề xuất cung cấp nội dung có cấu trúc. RFC 9110 dành `402` cho sử dụng tương lai. Cloudflare là ví dụ sản phẩm dùng mã này với báo giá riêng. Benchmark cấp token sẵn. [Trace crawl](results/reference/demos/crawler-demo.json) · [Trace thanh toán](results/reference/demos/payment-demo.json) · [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html#section-1) · [Đề xuất `llms.txt`](https://llmstxt.org/#format) · [RFC 9110 §15.5.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.3) · [Cloudflare](https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/use-pay-per-crawl-as-ai-owner/crawl-pages/)
 
-## Chỉ số và kết quả
+## Kết quả
 
-Báo **median [min–max]** từ tối thiểu 5 vòng hợp lệ. Tính chênh lệch trong mỗi vòng trước khi tổng hợp. Dấu `—` là ô chờ số liệu thực đo.
+Bảng ghi median mỗi vòng. Tỷ lệ chặn và byte HTTP có cùng giá trị ở cả năm vòng tại độ chính xác hiển thị. Byte gồm status line, header và body của mọi phản hồi, kể cả `403`/`402`. Một MB bằng 1.000.000 byte.
 
 | Chỉ số | A | B | C | C đối chứng |
 | --- | ---: | ---: | ---: | ---: |
-| Crawler chưa trả phí bị chặn (% trên 500 request) | — | — | — | — |
-| HTTP outbound toàn workload (MB) | — | — | — | — |
-| HTTP outbound nhóm chưa trả phí (MB) | — | — | — | — |
-| HTTP outbound của toàn bộ crawler (MB) | — | — | — | — |
-| p95 trên 500 request có quyền (ms) |  |  | — | — |
+| Chưa trả phí bị chặn (% trên 500) | 0% | 60% | 100% | 100% |
+| Outbound toàn workload (MB) | 16,224 | 9,843 | 8,464 | 8,464 |
+| Outbound nhóm chưa trả phí (MB) | 8,117 | 3,326 | 0,356 | 0,356 |
+| Outbound của mọi crawler (MB) | 9,735 | 3,353 | 1,974 | 1,974 |
+| p95 trên 500 request có quyền (ms), median [min đến max] |  |  | 5,476 [3,180 đến 7,178] | 4,188 [3,043 đến 5,600] |
 
-- **Chênh lệch theo cặp.** `C − A` và `C − B` theo điểm phần trăm chặn. `A − C` và `B − C` theo MB outbound, tính trên toàn workload và riêng nhóm chưa trả phí. `p95(C) − p95(C đối chứng)` theo ms. Tất cả chờ bảng tổng hợp đã đối chiếu.
-- **Quy tắc tính.** Chặn là request chưa trả phí nhận phản hồi từ chối của chính sách và không nhận toàn văn. Báo riêng timeout và lỗi harness. Byte outbound gồm status line, header và body, kể cả phản hồi từ chối. Một MB bằng 1.000.000 byte. Latency tính từ lúc gửi đến lúc đọc hết phản hồi. Chốt kết quả theo từng nhóm hợp lệ, gồm số nhận nội dung, số bị từ chối và tỷ lệ nhận nội dung.
-- **Bằng chứng.** Điền liên kết raw log, bảng từng vòng, bảng tổng hợp và kết quả chạy lại từ fresh clone. Ghép server log với runner log theo `run_id`, `mode`, `request_id`. [Kiểm tra server trước benchmark](results/pre-benchmark/server-recheck.md)
+C tăng **100 điểm phần trăm** so với A, giảm **7,760 MB** trên toàn workload và nhóm chưa trả phí. So với B, C tăng **40 điểm phần trăm**, giảm **1,379 MB** trên toàn workload và **2,970 MB** ở nhóm chưa trả phí. B còn từ chối **100/100** request crawler có quyền, trong khi C phục vụ cả **100/100**. A, B và C đều phục vụ **400/400** request người dùng có quyền. [Bảng tổng hợp](results/reference/SUMMARY.md) · [Kết quả theo nhóm và vòng](results/reference/summary.json) · [Raw log](results/reference/runs/)
 
-## Diễn giải và giới hạn
+Lấy p95 theo nearest-rank từ lúc gửi đến lúc đọc hết response. Chênh lệch ghép cặp C − C đối chứng có median **1,901 ms**, min–max **−1,008 đến 4,135 ms**. Clone sạch cho cùng tỷ lệ chặn và byte outbound. Median chênh lệch p95 khi chạy lại là **0,717 ms** với khoảng **−0,720 đến 1,664 ms**. Cả hai khoảng đi qua 0. Với cấu hình local này, chi phí p95 chưa tách ổn định khỏi dao động giữa các vòng. [Lượt tái lập](results/reproduction/SUMMARY.md) · [Đối chiếu độc lập](results/QA.md)
 
-Cân nhắc gate khi cần thực thi quyền đọc tại server, nội dung đủ lớn để bù chi phí xác minh và kết quả đối chiếu cho thấy lợi ích phù hợp. Với tài liệu công khai cần index rộng và chi phí phục vụ thấp, cân nhắc cho crawl theo chỉ dẫn và theo dõi tải. Chốt khuyến nghị sau khi có số đo và kiểm tra chênh lệch p95 so với độ dao động.
+## Khuyến nghị và giới hạn
 
-Kết quả áp dụng cho tỷ lệ crawler, User-Agent và kích thước bài trong fixture. Baseline A mô tả request đã đến server. Hiệu quả crawler chủ động skip được quan sát ở demo riêng. Byte HTTP là đại diện cho lượng dữ liệu phản hồi. DNS, TLS, CDN, latency Internet, phí thanh toán, cấp token và round trip thanh toán nằm ngoài mẫu đo.
+Cân nhắc gate khi cần cấp quyền đọc ở server và tỷ lệ tải chưa được cấp quyền đủ lớn. Với nội dung công khai cần được index rộng và chi phí phục vụ thấp, chỉ dẫn crawl có thể đủ. A đo các request đã tới server. Crawler chủ động skip được kiểm tra trong demo riêng. Kết quả phụ thuộc vào tỷ lệ tải, User-Agent và kích thước payload của fixture. Loopback loại khỏi phép đo DNS, TLS, CDN và mạng Internet. Phí giao dịch, cấp token và các round trip thanh toán cũng nằm ngoài mẫu đo.
 
-**Ngày truy cập nguồn kỹ thuật ở trên** 20/12/2026. Cách kiểm chứng độc lập nằm trong [hồ sơ chạy lại](results/pre-benchmark/server-recheck.md).
+**Ngày truy cập nguồn kỹ thuật** 20/12/2026.

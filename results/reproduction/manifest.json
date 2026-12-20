@@ -1,0 +1,17 @@
+{
+  "batch_id": "73aef1cc-c07e-4614-a051-9f842a5af7ec",
+  "started_at": "2026-12-20T09:58:18.244Z",
+  "round_ids": [
+    "round-01",
+    "round-02",
+    "round-03",
+    "round-04",
+    "round-05"
+  ],
+  "byte_check": {
+    "passed": true,
+    "response_200_bytes": 95,
+    "response_402_bytes": 109,
+    "reused_socket": true
+  }
+}

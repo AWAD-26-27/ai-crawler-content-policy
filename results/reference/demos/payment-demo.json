@@ -1,0 +1,43 @@
+{
+  "run_id": "demo-payment",
+  "article_url": "/articles/ai-agent-observability-and-evaluation",
+  "success_flow": {
+    "step_1_quote": {
+      "method": "GET",
+      "url": "/articles/ai-agent-observability-and-evaluation",
+      "status": 402,
+      "quote_id": "<redacted>",
+      "amount": 1,
+      "currency": "demo-credit",
+      "payment_url": "/payments/simulate"
+    },
+    "step_2_payment": {
+      "method": "POST",
+      "url": "/payments/simulate",
+      "status": 200,
+      "access_token": "<redacted>"
+    },
+    "step_3_fetch_with_token": {
+      "method": "GET",
+      "url": "/articles/ai-agent-observability-and-evaluation",
+      "authorization": "Bearer <redacted>",
+      "status": 200,
+      "content_received": true,
+      "x_content_id": "ai-agent-observability-and-evaluation",
+      "first_line": "# AI Agent Observability and Evaluation",
+      "bytes": 9909
+    }
+  },
+  "rejection_flow": {
+    "step_1_quote": {
+      "method": "GET",
+      "url": "/articles/ai-agent-observability-and-evaluation",
+      "status": 402,
+      "quote_id": "<redacted>",
+      "amount": 1,
+      "currency": "demo-credit"
+    },
+    "decision": "rejected_before_post",
+    "post_sent": false
+  }
+}
