@@ -1,0 +1,4 @@
+{"run_id":"demo-payment","mode":"C","request_id":"pay-demo-quote","method":"GET","url":"/articles/ai-agent-observability-and-evaluation","article_id":"ai-agent-observability-and-evaluation","status":402,"decision":"payment_required","completed":true}
+{"run_id":"demo-payment","mode":"C","request_id":"pay-demo-post","method":"POST","url":"/payments/simulate","article_id":null,"status":200,"decision":"payment_simulated","completed":true}
+{"run_id":"demo-payment","mode":"C","request_id":"pay-demo-article","method":"GET","url":"/articles/ai-agent-observability-and-evaluation","article_id":"ai-agent-observability-and-evaluation","status":200,"decision":"article_served","completed":true}
+{"run_id":"demo-payment","mode":"C","request_id":"pay-demo-reject-quote","method":"GET","url":"/articles/ai-agent-observability-and-evaluation","article_id":"ai-agent-observability-and-evaluation","status":402,"decision":"payment_required","completed":true}

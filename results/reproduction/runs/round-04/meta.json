@@ -1,0 +1,27 @@
+{
+  "batch_id": "73aef1cc-c07e-4614-a051-9f842a5af7ec",
+  "run_id": "round-04",
+  "seed": 20261223,
+  "mode_order": [
+    "C-control",
+    "A",
+    "B",
+    "C"
+  ],
+  "warm_up": 40,
+  "measured_per_mode": 1000,
+  "concurrency": 8,
+  "keep_alive": true,
+  "cache": "disabled",
+  "compression": "identity (disabled)",
+  "retry": false,
+  "http": "HTTP/1.1 loopback",
+  "dispatch": "fixed seeded queue, bounded concurrency, no rate limiter",
+  "runtime": "v26.12.0",
+  "os": "linux 7.2.15-1-omarchy",
+  "machine": "Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz (4 logical CPUs)",
+  "commit": "662076b",
+  "runner_log_count": 4000,
+  "server_log_count": 4000,
+  "error_count": 0
+}

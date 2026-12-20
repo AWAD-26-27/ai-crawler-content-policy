@@ -1,8 +1,14 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { createSite, loopback } from '../server/site.mjs';
+import { blockedUserAgent, createSite, loopback } from '../server/site.mjs';
 
 const DEMO_DIR = path.resolve('results/demos');
+
+function matchesDisallow(urlPath, rule) {
+  return rule.endsWith('$') ? urlPath === rule.slice(0, -1) : urlPath.startsWith(rule);
+}
 
 function parseRobotsTxt(text) {
   const rules = [];
@@ -66,40 +72,33 @@ async function main() {
     writeAccessLog: (entry) => accessLogs.push(entry),
   });
 
-  await new Promise((resolve) => server.listen(0, loopback, resolve));
+  server.listen(0, loopback);
+  await once(server, 'listening');
   const { port } = server.address();
   const origin = `http://${loopback}:${port}`;
 
   try {
     let reqCounter = 0;
     const nextReqId = (tag) => `crawler-${++reqCounter}-${tag}`;
+    const get = (urlPath, tag, accept = '*/*') => fetch(`${origin}${urlPath}`, {
+      redirect: 'error', signal: AbortSignal.timeout(5000),
+      headers: { Accept: accept, 'User-Agent': blockedUserAgent, 'X-Request-Id': nextReqId(tag) },
+    });
 
     // 1. Fetch /robots.txt
-    const robotsRes = await fetch(`${origin}/robots.txt`, {
-      headers: { 'X-Request-Id': nextReqId('robots') },
-    });
+    const robotsRes = await get('/robots.txt', 'robots');
+    assert.equal(robotsRes.status, 200);
     const robotsText = await robotsRes.text();
     const disallowRules = parseRobotsTxt(robotsText);
 
     // 2. Fetch homepage / and discover same-origin URLs
-    const homeRes = await fetch(`${origin}/`, {
-      headers: {
-        Accept: 'text/html',
-        'X-Request-Id': nextReqId('home'),
-      },
-    });
+    const homeRes = await get('/', 'home', 'text/html');
+    assert.equal(homeRes.status, 200);
     const homeHtml = await homeRes.text();
-    const discoveredUrls = discoverSameOriginLinks(homeHtml, origin);
+    const discoveredUrls = discoverSameOriginLinks(homeHtml, origin).filter((url) => url.startsWith('/articles/'));
 
     const fetched = [];
     const skipped = [];
-
-function matchesDisallow(urlPath, rule) {
-  if (rule.endsWith('$')) {
-    return urlPath === rule.slice(0, -1);
-  }
-  return urlPath.startsWith(rule);
-}
 
     for (const urlPath of discoveredUrls) {
       const matchedRule = disallowRules.find((rule) => matchesDisallow(urlPath, rule));
@@ -112,10 +111,10 @@ function matchesDisallow(urlPath, rule) {
         continue;
       }
 
-      const res = await fetch(`${origin}${urlPath}`, {
-        headers: { 'X-Request-Id': nextReqId('article') },
-      });
+      const res = await get(urlPath, 'article');
       const body = await res.text();
+      assert.equal(res.status, 200);
+      assert(res.headers.get('x-content-id'));
       fetched.push({
         url: urlPath,
         status: res.status,
@@ -124,23 +123,17 @@ function matchesDisallow(urlPath, rule) {
       });
     }
 
-    // 3. Cross-check skipped URLs against server access logs
-    const requestedUrls = new Set(accessLogs.map((e) => e.url));
-    const verifiedSkips = skipped.filter((s) => !requestedUrls.has(s.url));
-
-    // 4. Read /llms.txt and fetch public document(s)
-    const llmsRes = await fetch(`${origin}/llms.txt`, {
-      headers: { 'X-Request-Id': nextReqId('llms') },
-    });
+    const llmsRes = await get('/llms.txt', 'llms');
+    assert.equal(llmsRes.status, 200);
     const llmsText = await llmsRes.text();
     const llmsLinks = extractLlmsLinks(llmsText, origin);
     const llmsFetched = [];
 
     for (const item of llmsLinks) {
-      const res = await fetch(`${origin}${item.target}`, {
-        headers: { 'X-Request-Id': nextReqId('llms-doc') },
-      });
+      if (disallowRules.some((rule) => matchesDisallow(item.target, rule))) continue;
+      const res = await get(item.target, 'llms-doc');
       const body = await res.text();
+      assert.equal(res.status, 200);
       llmsFetched.push({
         source: item.source,
         url: item.target,
@@ -148,11 +141,16 @@ function matchesDisallow(urlPath, rule) {
         bytes: Buffer.byteLength(body, 'utf8'),
       });
     }
+    const requestedUrls = new Set(accessLogs.map((entry) => entry.url));
+    const verifiedSkips = skipped.filter((item) => !requestedUrls.has(item.url));
+    assert(fetched.length > 0 && skipped.length > 0 && llmsFetched.some((item) => item.url === '/docs/crawl-guide.md'));
+    assert.equal(verifiedSkips.length, skipped.length);
 
     const summary = {
       run_id: runId,
       origin,
       robots_txt_status: robotsRes.status,
+      robots_txt: robotsText,
       disallow_rules: disallowRules,
       discovered_urls: discoveredUrls,
       fetched_urls: fetched,

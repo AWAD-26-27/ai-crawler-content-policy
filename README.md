@@ -54,6 +54,25 @@ Trên trình duyệt, vào bài viết khi chạy C, bấm **Xác nhận thanh t
 npm run check:server
 ```
 
-Lệnh chạy server trên port loopback động và kiểm tra trang chủ, chỉ dẫn crawl, ma trận A/B/C, phản hồi của C đối chứng, giao dịch API, form trình duyệt và token sai quyền. Sau khi pass, lệnh ghi [mẫu response](results/server-handoff/http-samples.json) và [access log](results/server-handoff/access.jsonl). Credential trong mẫu đã được ẩn. Dữ liệu được tạo từ smoke test bàn giao. Phép đo 1.000 request và con số benchmark nằm ở phần runner của seminar.
+Lệnh kiểm tra trang chủ, chỉ dẫn crawl, ma trận A/B/C, giao dịch API, form trình duyệt và token sai quyền trên một port loopback động. Kết quả ghi vào [mẫu response](results/server-handoff/http-samples.json) và [access log](results/server-handoff/access.jsonl).
+
+## Tái lập benchmark từ clone sạch
+
+```bash
+git clone https://github.com/AWAD-26-27/ai-crawler-content-policy.git
+cd ai-crawler-content-policy
+npm ci
+npm run measure
+```
+
+Một lệnh chạy mặc định 5 vòng với 1.000 GET tính điểm mỗi chế độ, cộng warm-up riêng. Server và client dùng HTTP/1.1 trên loopback. Runner ghi metadata và hai log thô vào `results/latest/runs/round-XX/`, rồi tổng hợp vào `results/latest/SUMMARY.md` và `results/latest/summary.json`. Batch dùng manifest để tổng hợp đúng các vòng của lần chạy hiện tại. Nếu cần chọn thiết lập khác, đặt `ROUNDS`, `CONCURRENCY` hoặc `RESULTS_DIR` trước lệnh. Các kết quả phục vụ báo cáo nằm trong [snapshot tham chiếu](results/reference/SUMMARY.md) và [báo cáo](REPORT.md).
+
+```bash
+node scripts/demo-crawler.mjs
+node scripts/demo-payment.mjs
+node scripts/summarize-results.mjs results/latest
+```
+
+Hai demo lưu trace và access log vào `results/demos/`. Lệnh cuối tính lại bảng từ log hiện có. [Chi tiết đầu ra](USAGE.md)
 
 [Kế hoạch triển khai server](SERVER_TASK_PLAN.md) · [Kế hoạch seminar](SEMINAR_PLAN.md)

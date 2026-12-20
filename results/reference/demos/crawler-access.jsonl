@@ -1,0 +1,6 @@
+{"run_id":"demo-crawler","mode":"A","request_id":"crawler-1-robots","method":"GET","url":"/robots.txt","article_id":null,"status":200,"decision":"public","completed":true}
+{"run_id":"demo-crawler","mode":"A","request_id":"crawler-2-home","method":"GET","url":"/","article_id":null,"status":200,"decision":"public","completed":true}
+{"run_id":"demo-crawler","mode":"A","request_id":"crawler-3-article","method":"GET","url":"/articles/ai-agent-observability-and-evaluation","article_id":"ai-agent-observability-and-evaluation","status":200,"decision":"article_served","completed":true}
+{"run_id":"demo-crawler","mode":"A","request_id":"crawler-4-article","method":"GET","url":"/articles/agent-improvement-loop","article_id":"agent-improvement-loop","status":200,"decision":"article_served","completed":true}
+{"run_id":"demo-crawler","mode":"A","request_id":"crawler-5-llms","method":"GET","url":"/llms.txt","article_id":null,"status":200,"decision":"public","completed":true}
+{"run_id":"demo-crawler","mode":"A","request_id":"crawler-6-llms-doc","method":"GET","url":"/docs/crawl-guide.md","article_id":null,"status":200,"decision":"public","completed":true}
